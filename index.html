@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campos: gravedad y electricidad — Simulación interactiva</title>
+    <!-- Página pública de esta simulación: simulaciencia.es. Esta dirección (github.io) es la que carga la web dentro de un iframe; la canónica evita que los buscadores la indexen como página aparte. -->
+    <meta name="description" content="Dibuja las líneas del campo eléctrico y del gravitatorio, mide el campo y el potencial en cualquier punto, comprueba que el trabajo no depende del camino y lanza un electrón entre dos placas cargadas.">
+    <link rel="canonical" id="canonical" href="https://simulaciencia.es/simulaciones/campos/">
+    <script>(function(){var d={"en":"en/simulations/","ca":"ca/simulacions/","eu":"eu/simulazioak/","gl":"gl/simulacions/"}[new URLSearchParams(location.search).get('lang')];if(d)document.getElementById('canonical').href='https://simulaciencia.es/'+d+'campos/';})();</script>
+    <script src="js/i18n.js"></script>
+    <script src="js/vendor/p5.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/estilo-juego.css">
+    <link rel="stylesheet" href="css/escena-comun.css">
+    <link rel="stylesheet" href="css/escena.css">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <script src="js/estadisticas.js" data-sim="sim-campos"></script>
+    <!-- Sello simulaciencia.es: en escritorio, js/escena.js lo gira en vertical a la derecha de la escena; en móvil queda abajo -->
+    <script src="js/sello.js" data-contenedor="main.simulation-panel" data-esquina="br" data-margen-derecho="14"></script>
+</head>
+<body class="modo-mapa">
+    <!-- Tema guardado, antes de pintar: Pizarra (oscuro) por defecto; ?tema=simulaciencia|claro|oscuro|contraste manda -->
+    <script>(function(){var t=null;try{t=localStorage.getItem('sim-campos-tema');}catch(e){}var q={simulaciencia:'marca',marca:'marca',claro:'light',contraste:'contrast',oscuro:'dark'}[new URLSearchParams(location.search).get('tema')];if(q)t=q;var c=document.body.classList;if(t==='marca')c.add('theme-light','theme-marca');else if(t==='light'||t==='contrast')c.add('theme-'+t);})();</script>
+
+    <!-- ── CABECERA COMÚN ─────────────────────────────────────── -->
+    <header class="barra-sup">
+        <div class="marca-sim">
+            <svg class="header-icon-svg" width="42" height="42" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="1.2" y="1.2" width="37.6" height="37.6" rx="11" fill="#0a1d38" stroke="#071a2b" stroke-width="2.4"/>
+                <path d="M11 20Q20 7 29 20M11 20Q20 33 29 20M11 20H29M11 20Q20 -2 33 9M11 20Q20 42 33 31" stroke="#5ff0b8" stroke-width="1.6" fill="none" opacity=".85"/>
+                <circle cx="11" cy="20" r="5.4" fill="#ff6b5e" stroke="#071a2b" stroke-width="1.4"/><path d="M8.6 20h4.8M11 17.6v4.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="29" cy="20" r="5.4" fill="#4ea8ff" stroke="#071a2b" stroke-width="1.4"/><path d="M26.6 20h4.8" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h1><span class="solo-ancho">Campos: gravedad y electricidad</span><span class="solo-movil">Campos</span></h1>
+        </div>
+        <div class="carril modos" role="tablist" aria-label="Modo">
+            <button type="button" class="carril-btn" data-modo="mapa" role="tab" aria-selected="true"><span class="solo-ancho">El mapa del campo</span><span class="solo-movil">Mapa</span></button>
+            <button type="button" class="carril-btn" data-modo="potencial" role="tab" aria-selected="false"><span class="solo-ancho">Potencial y energía</span><span class="solo-movil">Potencial</span></button>
+            <button type="button" class="carril-btn" data-modo="lanzar" role="tab" aria-selected="false"><span class="solo-ancho">Lanzar en el campo</span><span class="solo-movil">Lanzar</span></button>
+        </div>
+        <div class="botones-sup">
+            <button id="btn-enlace" type="button" class="boton-suelto boton-redondo" aria-expanded="false" title="Copia un enlace que abre la simulación tal como está ahora" aria-label="Enlace para clase"><span aria-hidden="true">🔗</span></button>
+            <button id="btn-ayuda" type="button" class="boton-suelto boton-redondo" aria-expanded="false" aria-controls="panel-ayuda" title="Cómo leer la escena" aria-label="Cómo leer la escena">?</button>
+            <button id="btn-retos" type="button" class="boton-suelto boton-retos" aria-expanded="false" aria-controls="panel-retos"><span aria-hidden="true">★</span> <span class="btn-retos-txt">Retos</span></button>
+            <button id="theme-btn" class="theme-btn" title="Ajustes" aria-label="Ajustes" aria-expanded="false">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.07-0.94l2.03-1.58
+                    c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96
+                    c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41h-3.84
+                    c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33
+                    c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58
+                    C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.07,0.94l-2.03,1.58c-0.18,0.14-0.23,0.41-0.12,0.61
+                    l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94
+                    l0.36,2.54c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54
+                    c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32
+                    c0.12-0.22,0.07-0.47-0.12-0.61L19.14,12.94z
+                    M12,15.6c-1.98,0-3.6-1.62-3.6-3.6s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/>
+                </svg>
+            </button>
+            <div id="theme-panel" class="theme-panel" aria-hidden="true">
+                <label class="check-row" for="check-pantalla">
+                    <input type="checkbox" id="check-pantalla">
+                    <span>Pantalla completa</span>
+                </label>
+                <p class="theme-panel-title">Tema visual</p>
+                <div class="theme-options">
+                    <button class="theme-opt" data-theme="marca">
+                        <span class="theme-swatch marca-swatch"></span>SimulaCiencia
+                    </button>
+                    <button class="theme-opt active" data-theme="dark">
+                        <span class="theme-swatch dark-swatch"></span>Oscuro
+                    </button>
+                    <button class="theme-opt" data-theme="light">
+                        <span class="theme-swatch light-swatch"></span>Claro
+                    </button>
+                    <button class="theme-opt" data-theme="contrast">
+                        <span class="theme-swatch contrast-swatch"></span>Alto contraste
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ── FILA DE CONTEXTO: campo o partícula · frase · tiempo · reiniciar ── -->
+    <div class="barra-sus">
+        <span class="barra-sus-label no-lanzar" id="lab-campo">Campo</span>
+        <div class="carril opciones no-lanzar" role="radiogroup" aria-labelledby="lab-campo">
+            <button type="button" class="carril-btn" data-campo="g" role="radio" aria-checked="false"><span class="punto" style="--c:#2f7fd0"></span>Gravitatorio</button>
+            <button type="button" class="carril-btn" data-campo="e" role="radio" aria-checked="true"><span class="punto" style="--c:#ff6b5e"></span>Eléctrico</button>
+        </div>
+        <span class="barra-sus-label solo-lanzar" id="lab-part">Partícula</span>
+        <div class="carril opciones solo-lanzar" role="radiogroup" aria-labelledby="lab-part">
+            <button type="button" class="carril-btn" data-part="electron" role="radio" aria-checked="true"><span class="punto" style="--c:#4ea8ff"></span>Electrón</button>
+            <button type="button" class="carril-btn" data-part="proton" role="radio" aria-checked="false"><span class="punto" style="--c:#ff6b5e"></span>Protón</button>
+            <button type="button" class="carril-btn" data-part="alfa" role="radio" aria-checked="false"><span class="punto" style="--c:#ffb36b"></span>Partícula α</button>
+        </div>
+        <p id="frase" class="sus-info"></p>
+        <div id="transporte" class="transporte-hueco"></div>
+        <div class="acciones-sim">
+            <button id="btn-reiniciar" type="button" class="boton-suelto" aria-keyshortcuts="R" title="Volver al principio (R)" aria-label="Reiniciar"><span aria-hidden="true">↺</span><span class="solo-ancho"> Reiniciar</span></button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b" data-reenvia="btn-ayuda" aria-label="Cómo leer la escena">?</button>
+            <button type="button" class="boton-suelto boton-redondo solo-movil-b boton-retos" data-reenvia="btn-retos" aria-label="Retos"><span aria-hidden="true">★</span></button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <main class="simulation-panel">
+            <div id="escena" class="escena">
+                <div id="canvas-container"></div>
+                <!-- Mandos de «El mapa del campo» -->
+                <div id="mandos-mapa" class="mandos-lienzo mandos-pf solo-mapa">
+                    <div class="bloque-principal">
+                        <div class="fila-slider"><label for="sl-1" id="lab-sl1">Carga seleccionada</label><span class="valor-slider" id="val-sl1">+4 nC</span></div>
+                        <input type="range" id="sl-1" min="-8" max="8" step="1" value="4">
+                        <div class="chips-ej" role="group" aria-label="Ejemplos">
+                            <button type="button" class="chip-ej" data-preset="una">Una<small>carga</small></button>
+                            <button type="button" class="chip-ej" data-preset="opuestas">Opuestas<small>+4 / −2</small></button>
+                            <button type="button" class="chip-ej" data-preset="iguales">Iguales<small>+2 / +2</small></button>
+                            <button type="button" class="chip-ej" data-preset="tres">Tres<small>cargas</small></button>
+                        </div>
+                    </div>
+                    <div class="bloque-botones">
+                        <button type="button" id="btn-soltar" class="boton-suelto boton-accion" aria-keyshortcuts="S" title="Suelta en reposo, en el punto de medida, una carga (o una masa) de prueba (S)">Soltar carga de prueba</button>
+                        <p class="nota-mando" id="nota-soltar">¿sigue la línea<br>de campo?</p>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-lineas" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Líneas de campo</button>
+                        <button type="button" id="sw-rejilla" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Rejilla de vectores</button>
+                        <button type="button" id="sw-equi" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Equipotenciales</button>
+                    </div>
+                </div>
+                <!-- Mandos de «Potencial y energía» -->
+                <div id="mandos-potencial" class="mandos-lienzo mandos-pf solo-potencial">
+                    <div class="bloque-principal">
+                        <div class="fila-slider"><label for="sl-2" id="lab-sl2">Distancia al centro de la Tierra</label><span class="valor-slider" id="val-sl2">346 000 km</span></div>
+                        <input type="range" id="sl-2" min="6371" max="380000" step="1" value="346000">
+                        <div class="chips-ej" role="group" aria-label="Lugares">
+                            <button type="button" class="chip-ej" data-chip2="0">Superficie<small>6371 km</small></button>
+                            <button type="button" class="chip-ej" data-chip2="1">EEI<small>6771 km</small></button>
+                            <button type="button" class="chip-ej" data-chip2="2">Geoestac.<small>42 164 km</small></button>
+                            <button type="button" class="chip-ej" data-chip2="3">Punto neutro<small>346 000 km</small></button>
+                        </div>
+                    </div>
+                    <div class="bloque-botones">
+                        <button type="button" id="btn-caminos" class="boton-suelto boton-accion" aria-keyshortcuts="C" title="Lleva la masa o la carga de prueba de A a B por dos caminos (C)">Comparar caminos</button>
+                        <p class="nota-mando" id="nota-caminos">lleva 1 kg de A a B<br>por dos caminos</p>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-mapa" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Mapa de potencial</button>
+                        <button type="button" id="sw-equi2" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Equipotenciales</button>
+                        <button type="button" id="sw-lineas2" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Líneas de campo</button>
+                    </div>
+                </div>
+                <!-- Mandos de «Lanzar en el campo» -->
+                <div id="mandos-lanzar" class="mandos-lienzo mandos-pf solo-lanzar">
+                    <div class="bloque-principal">
+                        <div class="fila-slider"><label for="sl-v">Tensión entre las placas</label><span class="valor-slider" id="val-v">200 V</span></div>
+                        <input type="range" id="sl-v" min="0" max="400" step="10" value="200">
+                        <div class="chips-ej" role="group" aria-label="Tensiones">
+                            <button type="button" class="chip-ej" data-v="0">Apagado<small>0 V</small></button>
+                            <button type="button" class="chip-ej" data-v="100">Baja<small>100 V</small></button>
+                            <button type="button" class="chip-ej" data-v="200">Media<small>200 V</small></button>
+                            <button type="button" class="chip-ej" data-v="400">Alta<small>400 V</small></button>
+                        </div>
+                    </div>
+                    <div class="bloque-botones">
+                        <div class="mini">
+                            <div class="fila-slider"><label for="sl-vel">Velocidad</label><span class="valor-slider" id="val-vel">2,0·10⁷ m/s</span></div>
+                            <input type="range" id="sl-vel" min="0.5" max="4" step="0.1" value="2">
+                        </div>
+                        <button type="button" id="btn-disparar" class="boton-suelto boton-accion" aria-keyshortcuts="D" title="Dispara la partícula (D)">▶ Disparar</button>
+                    </div>
+                    <div class="bloque-sw">
+                        <button type="button" id="sw-lineas3" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Líneas de campo</button>
+                        <button type="button" id="sw-vect" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Vectores E y F</button>
+                        <button type="button" id="sw-g" class="interruptor" role="switch" aria-checked="true"><span class="pista-sw" aria-hidden="true"></span>Lo mismo con g</button>
+                    </div>
+                </div>
+                <!-- Ampliar el papel o la gráfica sobre la escena (y ✕ para volver; también Esc) -->
+                <button type="button" id="zoom-g1" class="boton-zoom" aria-pressed="false" aria-label="Ampliar" title="Ampliar">⤢</button>
+                <button type="button" id="zoom-cerrar" class="boton-zoom boton-zoom-cerrar" aria-label="Volver a la escena" title="Volver a la escena (Esc)" hidden>✕</button>
+            </div>
+            <div id="anuncio" class="sr-only" aria-live="polite"></div>
+        </main>
+    </div>
+
+    <!-- ── CÓMO LEER LA ESCENA (?) ── -->
+    <div id="panel-ayuda" class="panel-flotante panel-ayuda" hidden>
+        <div class="panel-cab"><h2>Cómo leer la escena</h2><button type="button" class="boton-cerrar" data-cerrar="panel-ayuda" aria-label="Cerrar">✕</button></div>
+        <p data-i18n="ayuda-intro">Todo se ve <strong>de frente, sobre un plano</strong>. La gravedad y la electricidad se dibujan con el mismo lenguaje, porque son la misma idea con dos fuentes distintas: <strong>campo en verde menta</strong>, <strong>fuerza en amarillo</strong>, <strong>equipotenciales en naranja</strong>, carga + en rojo y − en azul, siempre con su signo.</p>
+        <ul class="key-ideas">
+            <li data-i18n="ayuda-1"><strong>El mapa del campo:</strong> arrastra las cargas (o las masas) y el punto de medida. Saca más desde la bandeja de arriba (hasta cuatro) y devuélvelas a la bandeja para quitarlas. El punto de medida <em>no es una carga</em>: mide el campo sin cambiarlo. Dibuja el campo de cada fuente y su suma; si una flecha es demasiado larga, se corta (dos rayitas) y su valor sigue siendo el correcto.</li>
+            <li data-i18n="ayuda-2"><strong>Líneas de campo:</strong> salen de las cargas + y llegan a las −. Su número es un convenio: 4 por cada nC (16 salen de +4 nC). En gravitatorio, 20 por cada masa terrestre (la Luna lleva 2, aunque le tocaría menos de una). El campo está en todo el espacio, no solo sobre las líneas: lo enseña la rejilla de vectores, más viva donde es más intenso.</li>
+            <li data-i18n="ayuda-3"><strong>Unidades del plano:</strong> en eléctrico, cargas en nC y distancias en cm (50 px = 1 cm); las cuentas van en SI. En gravitatorio, masas en masas terrestres (Mₜ = 5,97·10²⁴ kg) y todo a escala: la cuadrícula es de 5000 km.</li>
+            <li data-i18n="ayuda-4"><strong>Potencial y energía:</strong> el color es el potencial, más oscuro cuanto más bajo, con la misma escala en los dos campos. El cero (V = 0) está muy lejos de todo; por eso el potencial gravitatorio es siempre negativo. La gráfica es el corte del mapa por la recta punteada. Las distancias entre la Tierra y la Luna están a escala, pero los dos astros se dibujan 3 veces más grandes; cerca de la Tierra el plano se estira para que quepan la superficie y la estación espacial.</li>
+            <li data-i18n="ayuda-5"><strong>Lanzar en el campo:</strong> un tubo de rayos catódicos con placas de 10 cm separadas 4 cm y la pantalla 10 cm más allá. La trayectoria está a escala (30 px = 1 cm). Usa la pausa, el paso a paso y la cámara lenta de arriba. Se ignora el efecto de los bordes de las placas: el campo es uniforme entre ellas y nulo fuera.</li>
+        </ul>
+        <div class="card piensa">
+            <h3>Piensa y comprueba</h3>
+            <details><summary>¿Dónde se anula el campo entre dos cargas iguales? ¿Y el potencial?</summary><p>Justo en el punto medio el campo vale 0: los dos campos son iguales y opuestos. El potencial no: allí las dos cargas suman su potencial. Campo nulo no es potencial nulo.</p></details>
+            <details><summary>Suelta la carga de prueba entre dos cargas. ¿Sigue la línea de campo?</summary><p>No. La línea dice hacia dónde apunta la fuerza en cada punto; la fuerza cambia la velocidad, y la carga, por inercia, se sale de la línea en cuanto esta se curva. Solo con una carga aislada (líneas rectas) la sigue.</p></details>
+            <details><summary>¿Con qué ángulo cortan las líneas de campo a las equipotenciales?</summary><p>Siempre en ángulo recto. Moverse por una equipotencial no cuesta trabajo, así que el campo no puede tener componente a lo largo de ella.</p></details>
+            <details><summary>Con +4 y −2 nC, ¿cuántas líneas se escapan lejos?</summary><p>De la +4 salen 16; a la −2 llegan 8. Las otras 8 se van muy lejos: desde lejos, el conjunto se ve como una sola carga de +2 nC. El número de líneas es proporcional a la carga (ley de Gauss).</p></details>
+            <details><summary>¿Por qué nunca se cruzan dos líneas de campo?</summary><p>Porque en cada punto el campo tiene una sola dirección. Si dos líneas se cruzaran, allí habría dos direcciones a la vez.</p></details>
+            <details><summary>En la estación espacial (400 km de altura), ¿hay gravedad?</summary><p>Sí: 8,7 N/kg, el 89 % que en el suelo. Los astronautas flotan porque están en caída libre alrededor de la Tierra: caen sin parar, igual que la estación.</p></details>
+            <details><summary>¿Por qué no hay masas negativas en la bandeja?</summary><p>Porque no se conoce ninguna: la gravedad solo atrae. Por eso todas las líneas del campo gravitatorio entran en las masas y ninguna sale.</p></details>
+            <details><summary>¿Por qué el potencial gravitatorio es siempre negativo?</summary><p>Porque se toma V = 0 muy lejos de todo, y al acercarte a una masa pierdes energía potencial: el potencial baja por debajo de cero. Es un pozo.</p></details>
+            <details><summary>En el punto neutro entre la Tierra y la Luna, g = 0. ¿También V = 0?</summary><p>No: V = −1,28 MJ/kg. El campo depende de cómo cambia el potencial de un punto a otro, no de su valor. Ese punto, a 346 000 km, no es el punto de Lagrange L1 (unos 326 000 km), que tiene en cuenta que la Luna gira.</p></details>
+            <details><summary>¿Cuánto cuesta escapar de la Tierra?</summary><p>Llevar 1 kg desde la superficie (V = −62,6 MJ/kg) hasta muy lejos (V = 0) cuesta 62,6 MJ. Eso da la velocidad de escape: ½ · v² = 62,6·10⁶ J/kg, v = 11,2 km/s.</p></details>
+            <details><summary>¿Con qué tensión choca el electrón con una placa?</summary><p>Con 2·10⁷ m/s, a partir de unos 370 V: se desvía 2 cm antes de salir de las placas. Prueba la tensión «Alta».</p></details>
+            <details><summary>Con un protón, ¿hacia dónde se desvía y cuánto?</summary><p>Hacia la placa −, como E, porque es positivo. A la misma velocidad que el electrón casi no se desviaría: es 1836 veces más pesado. Por eso se lanza mucho más despacio, a unos 4·10⁵ m/s.</p></details>
+            <details><summary>Si doblas la velocidad, ¿cuánto se desvía?</summary><p>La cuarta parte: pasa la mitad de tiempo entre las placas y la desviación crece con el cuadrado del tiempo (y = ½ · a · t²).</p></details>
+        </div>
+        <div class="card piensa">
+            <h3>Ideas que conviene revisar</h3>
+            <ul class="key-ideas">
+                <li data-i18n="idea-1"><strong>«Una carga se mueve por su línea de campo».</strong> No: la línea marca la dirección de la fuerza, no la trayectoria. Suelta la carga de prueba y compáralo.</li>
+                <li data-i18n="idea-2"><strong>«Solo hay campo donde hay líneas».</strong> El campo está en todo el espacio. Las líneas son un dibujo y su número, un convenio; la rejilla lo enseña en todas partes.</li>
+                <li data-i18n="idea-3"><strong>«En la estación espacial no hay gravedad».</strong> Hay 8,7 N/kg. Se flota por estar en caída libre.</li>
+                <li data-i18n="idea-4"><strong>«Si el campo es cero, el potencial también».</strong> No: en el punto neutro g = 0 y V = −1,28 MJ/kg.</li>
+                <li data-i18n="idea-5"><strong>«El electrón se mueve en el sentido de E».</strong> Al revés: su carga es negativa, así que la fuerza apunta contra E, hacia la placa +.</li>
+                <li data-i18n="idea-6"><strong>«El trabajo depende del camino».</strong> En estos campos, no: solo cuentan el principio y el final. El trabajo que haces tú y el que hace el campo son iguales y de signo contrario.</li>
+                <li data-i18n="idea-7"><strong>«Las líneas de campo se pueden cortar».</strong> Nunca: en cada punto el campo tiene una sola dirección.</li>
+            </ul>
+        </div>
+        <p class="nota fuente-datos" data-i18n="ayuda-fuente"><strong>Datos:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Tierra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Luna: GM = 4,90·10¹² m³/s², R = 1737 km, a 384 400 km (NASA). EEI a unos 400 km de altura; órbita geoestacionaria a 42 164 km del centro.</p>
+    </div>
+
+    <!-- ── RETOS (ocultos por defecto) ──────────────────── -->
+    <aside id="panel-retos" class="panel-retos" hidden aria-labelledby="titulo-retos">
+        <div class="panel-cab"><h2 id="titulo-retos">Retos <small id="retos-modo" class="retos-modo"></small></h2><button type="button" class="boton-cerrar" data-cerrar="panel-retos" aria-label="Cerrar">✕</button></div>
+        <ol id="lista-retos" class="lista-retos"></ol>
+        <p class="nota">Se guardan en este navegador, sin enviar nada a ningún sitio.</p>
+        <div class="retos-botones">
+            <button type="button" id="btn-borrar" class="boton-suelto boton-peligro">↺ Borrar lo conseguido</button>
+        </div>
+        <div id="confirmar-borrar" class="confirmar" hidden>
+            <p>¿Borrar los retos conseguidos en este navegador?</p>
+            <div class="retos-botones">
+                <button type="button" id="btn-borrar-si" class="boton-suelto boton-peligro">Sí, borrar</button>
+                <button type="button" id="btn-borrar-no" class="boton-suelto">Cancelar</button>
+            </div>
+        </div>
+    </aside>
+
+    <script src="js/escena-comun.js"></script>
+    <script src="js/arranque-comun.js"></script>
+    <script src="js/dibujo-comun.js"></script>
+    <script src="js/parametros.js"></script>
+    <script src="js/retos-comun.js"></script>
+    <script src="js/retos.js"></script>
+    <script src="js/fisica.js"></script>
+    <script src="js/dibujo.js"></script>
+    <script src="js/campo.js"></script>
+    <script src="js/escena.js"></script>
+</body>
+</html>
