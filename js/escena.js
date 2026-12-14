@@ -601,6 +601,8 @@ function formula(x, y, q, o) {
     return Tsub(x, y, trozos, o);
 }
 const anchoFormula = (q, o) => anchoT(q.replace(/_/g, ''), o);
+// Las fórmulas se escriben con coma decimal; en inglés llevan punto
+const decIdioma = (q) => i18n.lang === 'en' ? q.replace(/(\d),(\d)/g, '$1.$2') : q;
 function dibujarPanel() {
     const Pn = LAY.panel, m = LAY.movil, e = estadoPanel();
     if (e.k !== S.tag) { S.tag = e.k; S.tagT0 = millis(); anunciar({ tag: e.k, txt: e.tag + '. ' + e.msg }); }
@@ -620,7 +622,7 @@ function dibujarPanel() {
     lin.forEach((l, i) => T(px, Pn.y + 84 + i * leadM, l, { fs: fsM, w: 500, c: THEME.text, fija: fsM < 15 }));
     const ly = Math.max(Pn.y + 84 + lin.length * leadM - 8, Pn.y + 84 + (m ? 4 : 3) * lead - 8);
     forma(`M${px} ${ly}H${Pn.x + Pn.w - (m ? 18 : 24)}`, { s: THEME.linea, sw: 1.4 });
-    e.eq.forEach((q, i) => { let f = m ? 15.5 : 16.5; while (anchoFormula(q, { fs: f, w: 600 }) > ancho_ && f > 12) f -= 0.5; formula(px, ly + 28 + i * 27, q, { fs: f, w: 600, c: THEME.text, fija: f < 15 }); });
+    e.eq.forEach((q, i) => { q = decIdioma(q); let f = m ? 15.5 : 16.5; while (anchoFormula(q, { fs: f, w: 600 }) > ancho_ && f > 12) f -= 0.5; formula(px, ly + 28 + i * 27, q, { fs: f, w: 600, c: THEME.text, fija: f < 15 }); });
 }
 const PREGUNTAS = {
     mapae: ['¿Dónde se anula el campo? ¿Y el potencial?', 'Suelta la carga de prueba: ¿sigue la línea?', 'Enciende las equipotenciales: ¿con qué ángulo las cortan las líneas?'],
@@ -946,7 +948,7 @@ function uiPotencial() {
         $('val-sl2').textContent = miles(Math.round(r * 1000 / (r > 50 ? 1000 : 1)) * (r > 50 ? 1000 : 1)) + ' km';
     } else { sl.min = '0.2'; sl.max = '17.4'; sl.step = '0.1'; sl.value = String(S.qp.x / PXCM); $('val-sl2').textContent = f1(S.qp.x / PXCM, 1) + ' cm'; }
     sl.setAttribute('aria-valuetext', $('val-sl2').textContent); pintarRelleno(sl);
-    const chips = g ? [['Superficie', '6371 km'], ['EEI', '6771 km'], ['Geoestac.', '42 164 km'], ['P. neutro', '346 000 km']] : [['Cerca de q₁', '1,6 cm'], ['V = 0', i18n.t('entre ellas')], ['Mitad', i18n.t('entre ellas')], ['Lejos', i18n.t('a la derecha')]];
+    const chips = g ? [['Superficie', '6371 km'], ['EEI', '6771 km'], ['Geoestac.', '42 164 km'], ['P. neutro', '346 000 km']] : [['Cerca de q₁', f1(1.6, 1) + ' cm'], ['V = 0', i18n.t('entre ellas')], ['Mitad', i18n.t('entre ellas')], ['Lejos', i18n.t('a la derecha')]];
     const valG = [DATOS.Rt, DATOS.rEEI, DATOS.rGeo, R_NEUTRO];
     document.querySelectorAll('[data-chip2]').forEach((b, i) => {
         b.innerHTML = i18n.t(chips[i][0]) + '<small>' + chips[i][1] + '</small>';
