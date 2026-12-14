@@ -620,7 +620,8 @@ function dibujarPanel() {
     lin.forEach((l, i) => T(px, Pn.y + 84 + i * leadM, l, { fs: fsM, w: 500, c: THEME.text, fija: fsM < 15 }));
     const ly = Math.max(Pn.y + 84 + lin.length * leadM - 8, Pn.y + 84 + (m ? 4 : 3) * lead - 8);
     forma(`M${px} ${ly}H${Pn.x + Pn.w - (m ? 18 : 24)}`, { s: THEME.linea, sw: 1.4 });
-    e.eq.forEach((q, i) => { let f = m ? 15.5 : 16.5; while (anchoFormula(q, { fs: f, w: 600 }) > ancho_ && f > 12) f -= 0.5; formula(px, ly + 28 + i * 27, q, { fs: f, w: 600, c: THEME.text, fija: f < 15 }); });
+    // En inglés, los decimales de las cuentas van con punto (en el código se escriben con coma).
+    e.eq.map(q => i18n.lang === 'en' ? String(q).replace(/(\d),(\d)/g, '$1.$2') : q).forEach((q, i) => { let f = m ? 15.5 : 16.5; while (anchoFormula(q, { fs: f, w: 600 }) > ancho_ && f > 12) f -= 0.5; formula(px, ly + 28 + i * 27, q, { fs: f, w: 600, c: THEME.text, fija: f < 15 }); });
 }
 const PREGUNTAS = {
     mapae: ['¿Dónde se anula el campo? ¿Y el potencial?', 'Suelta la carga de prueba: ¿sigue la línea?', 'Enciende las equipotenciales: ¿con qué ángulo las cortan las líneas?'],
