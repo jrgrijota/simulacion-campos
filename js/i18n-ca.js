@@ -392,5 +392,6 @@ window.I18N_CA = {
   "idea-6": "<strong>«El treball depèn del camí».</strong> En aquests camps, no: només compten el principi i el final. El treball que fas tu i el que fa el camp són iguals i de signe contrari.",
   "idea-7": "<strong>«Les línies de camp es poden tallar».</strong> Mai: a cada punt el camp té una sola direcció.",
   "ayuda-fuente": "<strong>Dades:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Terra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Lluna: GM = 4,90·10¹² m³/s², R = 1737 km, a 384 400 km (NASA). EEI a uns 400 km d'altura; òrbita geoestacionària a 42 164 km del centre.",
-  "(como vectores)": "(com a vectors)"
+  "(como vectores)": "(com a vectors)",
+  "Qué se ve": "Què es veu"
 };

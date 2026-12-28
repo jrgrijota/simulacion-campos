@@ -392,5 +392,6 @@ window.I18N_EU = {
   "idea-6": "<strong>«Lana bidearen araberakoa da».</strong> Eremu hauetan, ez: hasierak eta amaierak bakarrik balio dute. Zuk egiten duzun lana eta eremuak egiten duena berdinak dira eta aurkako zeinukoak.",
   "idea-7": "<strong>«Eremu-lerroak gurutza daitezke».</strong> Inoiz ez: puntu bakoitzean eremuak norabide bakarra du.",
   "ayuda-fuente": "<strong>Datuak:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Lurra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Ilargia: GM = 4,90·10¹² m³/s², R = 1737 km, 384 400 km-ra (NASA). NEE 400 km inguruko altueran; orbita geoegonkorra zentrotik 42 164 km-ra.",
-  "(como vectores)": "(bektore gisa)"
+  "(como vectores)": "(bektore gisa)",
+  "Qué se ve": "Zer ikusten da"
 };

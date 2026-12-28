@@ -635,10 +635,16 @@ function dibujarPiensa() {
     const Q = LAY.piensa, m = LAY.movil, qs = PREGUNTAS[S.modo === 'lanzar' ? 'lanzar' : S.modo + S.campo];
     tarjetaE(Q.x, Q.y, Q.w, Q.h, 20, THEME.piensaBg);
     T(Q.x + 22, Q.y + 29, i18n.t('Piensa y comprueba'), { fs: 17, w: 700, c: THEME.piensaTit });
+    // letra a 15 px reales: si no caben, se aprieta el interlineado y, en último caso, se enseñan solo las preguntas que caben enteras
+    let bloques = qs.map(q => partir(i18n.t(q), Q.w - 62, { fs: 15.5, sys: true }));
+    const cabeN = (bs, p) => Q.y + 54 + (bs.reduce((a, b) => a + b.length, 0) - 1) * p + 2 * (bs.length - 1) <= Q.y + Q.h - 8;
+    while (bloques.length > 1 && !cabeN(bloques, 17)) bloques = bloques.slice(0, -1);
+    const nl = bloques.reduce((a, b) => a + b.length, 0);
+    const paso = Math.max(17, Math.min(21, (Q.h - 62 - 2 * (bloques.length - 1)) / Math.max(1, nl - 1)));
     let yy = Q.y + 54;
-    qs.forEach((q, i) => {
+    bloques.forEach((ls, i) => {
         numeroPiensa(Q.x + 32, yy - 5, i + 1);
-        partir(i18n.t(q), Q.w - 72, { fs: 15.5, sys: true }).forEach(l => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += 21; });
+        ls.forEach(l => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += paso; });
         yy += 2;
     });
     void m;

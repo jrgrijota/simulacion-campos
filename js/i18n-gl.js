@@ -392,5 +392,6 @@ window.I18N_GL = {
   "idea-6": "<strong>«O traballo depende do camiño».</strong> Nestes campos, non: só contan o principio e o final. O traballo que fas ti e o que fai o campo son iguais e de signo contrario.",
   "idea-7": "<strong>«As liñas de campo pódense cortar».</strong> Nunca: en cada punto o campo ten unha única dirección.",
   "ayuda-fuente": "<strong>Datos:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Terra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Lúa: GM = 4,90·10¹² m³/s², R = 1737 km, a 384 400 km (NASA). EEI a uns 400 km de altura; órbita xeoestacionaria a 42 164 km do centro.",
-  "(como vectores)": "(como vectores)"
+  "(como vectores)": "(como vectores)",
+  "Qué se ve": "Que se ve"
 };
