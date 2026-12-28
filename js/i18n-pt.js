@@ -394,5 +394,8 @@ window.I18N_PT = {
   "idea-7": "<strong>«As linhas de campo podem se cruzar».</strong> Nunca: em cada ponto o campo tem uma só direção.",
   "ayuda-fuente": "<strong>Dados:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Terra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Lua: GM = 4,90·10¹² m³/s², R = 1737 km, a 384 400 km (NASA). ISS a uns 400 km de altura; órbita geoestacionária a 42 164 km do centro.",
   "(como vectores)": " (como vetores)",
-  "Qué se ve": "O que se vê"
+  "Qué se ve": "O que se vê",
+  "Experimento": "Experimento",
+  "Explicación": "Explicação",
+  "Gráfica": "Gráfico"
 };
