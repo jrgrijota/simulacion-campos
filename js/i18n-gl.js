@@ -117,7 +117,7 @@ window.I18N_GL = {
   "una sola fuente: el campo apunta hacia ella o desde ella": "unha soa fonte: o campo apunta cara a ela ou desde ela",
   "Gráfica ampliada. Esc para volver.": "Gráfica ampliada. Esc para volver.",
   "Gráfica de nuevo en su sitio.": "Gráfica de novo no seu sitio.",
-  "Plano del campo visto de frente. El mapa del campo: cargas o masas que se arrastran, líneas de campo y un punto de medida con la suma de vectores. Potencial y energía: mapa de color del potencial, equipotenciales y una nave o una carga que se lleva de A a B. Lanzar en el campo: un tubo de rayos catódicos con dos placas cargadas. Con el foco aquí, Tab elige un objeto y las flechas lo mueven. A la derecha, el panel de estado, el papel o la gráfica y tres preguntas.": "Plano do campo visto de fronte. O mapa do campo: cargas ou masas que se arrastran, liñas de campo e un punto de medida coa suma de vectores. Potencial e enerxía: mapa de cor do potencial, equipotenciais e unha nave ou unha carga que se leva de A a B. Lanzar no campo: un tubo de raios catódicos con dúas placas cargadas. Co foco aquí, Tab elixe un obxecto e as frechas móvenno. Á dereita, o panel de estado, o papel ou a gráfica e tres preguntas.",
+  "Plano del campo visto de frente. El mapa del campo: cargas o masas que se arrastran, líneas de campo y un punto de medida con la suma de vectores. Potencial y energía: mapa de color del potencial, equipotenciales y una nave o una carga que se lleva de A a B. Lanzar en el campo: un tubo de rayos catódicos con dos placas cargadas. Con el foco aquí, Tab elige un objeto y las flechas lo mueven. A la derecha, el panel de estado, el papel o la gráfica y tres preguntas.": "Plano do campo visto de fronte. O mapa do campo: cargas ou masas que se arrastran, liñas de campo e un punto de medida coa suma de vectores. Potencial e enerxía: mapa de cor do potencial, equipotenciais e unha nave ou unha carga que se leva de A a B. Lanzar no campo: un tubo de raios catódicos con dúas placas cargadas. Co foco aquí, Tab elixe un obxecto e as frechas móveno. Á dereita, o panel de estado, o papel ou a gráfica e tres preguntas.",
   "Fuente quitada.": "Fonte quitada.",
   "¿sigue la línea": "segue a liña",
   "de campo?": "de campo?",
@@ -392,5 +392,9 @@ window.I18N_GL = {
   "idea-6": "<strong>«O traballo depende do camiño».</strong> Nestes campos, non: só contan o principio e o final. O traballo que fas ti e o que fai o campo son iguais e de signo contrario.",
   "idea-7": "<strong>«As liñas de campo pódense cortar».</strong> Nunca: en cada punto o campo ten unha única dirección.",
   "ayuda-fuente": "<strong>Datos:</strong> k = 8,99·10⁹ N·m²/C²; G = 6,67·10⁻¹¹ N·m²/kg²; e = 1,60·10⁻¹⁹ C; mₑ = 9,11·10⁻³¹ kg; mₚ = 1,67·10⁻²⁷ kg; m(α) = 6,64·10⁻²⁷ kg. Terra: GM = 3,986·10¹⁴ m³/s², R = 6371 km; Lúa: GM = 4,90·10¹² m³/s², R = 1737 km, a 384 400 km (NASA). EEI a uns 400 km de altura; órbita xeoestacionaria a 42 164 km do centro.",
-  "(como vectores)": "(como vectores)"
+  "(como vectores)": "(como vectores)",
+  "Qué se ve": "Que se ve",
+  "Experimento": "Experimento",
+  "Explicación": "Explicación",
+  "Gráfica": "Gráfica"
 };

@@ -392,5 +392,9 @@ window.I18N_EN = {
   "idea-6": "<strong>“Work depends on the path”.</strong> Not in these fields: only the start and the end count. The work you do and the work the field does are equal and of opposite sign.",
   "idea-7": "<strong>“Field lines can cross”.</strong> Never: at each point the field has only one direction.",
   "ayuda-fuente": "<strong>Data:</strong> k = 8.99·10⁹ N·m²/C²; G = 6.67·10⁻¹¹ N·m²/kg²; e = 1.60·10⁻¹⁹ C; mₑ = 9.11·10⁻³¹ kg; mₚ = 1.67·10⁻²⁷ kg; m(α) = 6.64·10⁻²⁷ kg. Earth: GM = 3.986·10¹⁴ m³/s², R = 6371 km; Moon: GM = 4.90·10¹² m³/s², R = 1737 km, at 384 400 km (NASA). ISS at about 400 km altitude; geostationary orbit at 42 164 km from the centre.",
-  "(como vectores)": "(as vectors)"
+  "(como vectores)": "(as vectors)",
+  "Qué se ve": "What you see",
+  "Experimento": "Experiment",
+  "Explicación": "Explanation",
+  "Gráfica": "Graph"
 };

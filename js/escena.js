@@ -635,10 +635,16 @@ function dibujarPiensa() {
     const Q = LAY.piensa, m = LAY.movil, qs = PREGUNTAS[S.modo === 'lanzar' ? 'lanzar' : S.modo + S.campo];
     tarjetaE(Q.x, Q.y, Q.w, Q.h, 20, THEME.piensaBg);
     T(Q.x + 22, Q.y + 29, i18n.t('Piensa y comprueba'), { fs: 17, w: 700, c: THEME.piensaTit });
+    // letra a 15 px reales: si no caben, se aprieta el interlineado y, en último caso, se enseñan solo las preguntas que caben enteras
+    let bloques = qs.map(q => partir(i18n.t(q), Q.w - 62, { fs: 15.5, sys: true }));
+    const cabeN = (bs, p) => Q.y + 54 + (bs.reduce((a, b) => a + b.length, 0) - 1) * p + 2 * (bs.length - 1) <= Q.y + Q.h - 8;
+    while (bloques.length > 1 && !cabeN(bloques, 17)) bloques = bloques.slice(0, -1);
+    const nl = bloques.reduce((a, b) => a + b.length, 0);
+    const paso = Math.max(17, Math.min(21, (Q.h - 62 - 2 * (bloques.length - 1)) / Math.max(1, nl - 1)));
     let yy = Q.y + 54;
-    qs.forEach((q, i) => {
+    bloques.forEach((ls, i) => {
         numeroPiensa(Q.x + 32, yy - 5, i + 1);
-        partir(i18n.t(q), Q.w - 72, { fs: 15.5, sys: true }).forEach(l => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += 21; });
+        ls.forEach(l => { T(Q.x + 50, yy, l, { fs: 15.5, w: 500, c: THEME.text, sys: true }); yy += paso; });
         yy += 2;
     });
     void m;
@@ -920,7 +926,7 @@ function moverSonda(x, y) {
 function cursorMano() {
     const cv = document.querySelector('#canvas-container canvas'); if (!cv) return;
     let c = '';
-    if (!S.zoom) { const [x, y] = puntoMundo(); if (dentroMundo(x, y) && objetoEn(x, y)) c = S.arrastra ? 'grabbing' : 'grab'; if (S.arrastra) c = 'grabbing'; }
+    if (!S.zoom) { const [x, y] = puntoMundo(); if (dentroMundo(x, y) && objetoEn(x, y)) c = S.arrastra ? 'pointer' : 'pointer'; if (S.arrastra) c = 'pointer'; }
     if (cv.style.cursor !== c) cv.style.cursor = c;
 }
 
@@ -1219,3 +1225,13 @@ function colocarSello() {
         ['left', 'top', 'right', 'bottom', 'transform'].forEach(k => { a.style[k] = ''; });
     }
 }
+
+// ── Móvil girado (escena-comun v1.6) ─────────────────────────────
+// Lo principal, entero y grande; lo demás, en pestañas (rectángulos en unidades del lienzo de escritorio)
+window.LETRA_APAISADO = true;
+const MANDOS_LADO = ['mandos-mapa', 'mandos-potencial', 'mandos-lanzar'];   // en el móvil girado, los mandos de debajo de la escena van a la columna izquierda
+window.VISTAS_APAISADO = [
+    { nombre: 'Experimento', x: 0, y: 0, w: 884, h: 540, mandos: MANDOS_LADO },
+    { nombre: 'Explicación', x: 888, y: 0, w: 442, h: 268, mandos: MANDOS_LADO },
+    { nombre: 'Gráfica', x: 888, y: 268, w: 442, h: 412, mandos: MANDOS_LADO },
+];
