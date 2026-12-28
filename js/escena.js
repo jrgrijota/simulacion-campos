@@ -920,7 +920,7 @@ function moverSonda(x, y) {
 function cursorMano() {
     const cv = document.querySelector('#canvas-container canvas'); if (!cv) return;
     let c = '';
-    if (!S.zoom) { const [x, y] = puntoMundo(); if (dentroMundo(x, y) && objetoEn(x, y)) c = S.arrastra ? 'grabbing' : 'grab'; if (S.arrastra) c = 'grabbing'; }
+    if (!S.zoom) { const [x, y] = puntoMundo(); if (dentroMundo(x, y) && objetoEn(x, y)) c = S.arrastra ? 'pointer' : 'pointer'; if (S.arrastra) c = 'pointer'; }
     if (cv.style.cursor !== c) cv.style.cursor = c;
 }
 
